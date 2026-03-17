@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from board_game_simulator import Deck, Die, GamePiece, Grid, Player
+from board_game_simulator import Deck, Die, GamePiece, Grid, MapRegion, MapSurface, Player
 from board_game_simulator.cards import Card
 from examples.checkers import CheckersGame
 from examples.hex import HexGame
 from examples.othello import OthelloGame
 from examples.pig import PigGame
 from examples.war import WarGame
+from examples.world_conquest import WorldConquestGame
 
 
 def test_square_grid_lookup_and_snap() -> None:
@@ -19,6 +20,30 @@ def test_hex_grid_center_lookup() -> None:
     grid = Grid("hex", rows=4, cols=4, cell_size=20, origin=(10, 15))
     center = grid.cell_center((1, 2))
     assert grid.cell_at_point(center) == (1, 2)
+
+
+def test_map_surface_lookup_and_snap() -> None:
+    surface = MapSurface(
+        regions=[
+            MapRegion(
+                key="west",
+                name="West",
+                polygon=((0, 0), (50, 0), (50, 40), (0, 40)),
+                center=(25, 20),
+            ),
+            MapRegion(
+                key="east",
+                name="East",
+                polygon=((50, 0), (100, 0), (100, 40), (50, 40)),
+                center=(75, 20),
+            ),
+        ],
+        origin=(10, 20),
+        size=(100, 40),
+        source_size=(100, 40),
+    )
+    assert surface.cell_at_point((30, 35)) == "west"
+    assert surface.snap_point((80, 30)) == (85.0, 40.0)
 
 
 def test_piece_placement_and_occupancy() -> None:
@@ -95,3 +120,16 @@ def test_pig_roll_and_hold_updates_scores() -> None:
     assert game.roll_turn(forced_value=1) == 1
     assert game.turn_total == 0
     assert game.current_player == "Blue"
+
+
+def test_world_conquest_attack_captures_adjacent_region() -> None:
+    game = WorldConquestGame(seed=5)
+    assert game.perform_attack(
+        "north_america",
+        "central_america",
+        attack_roll=6,
+        defense_roll=1,
+    )
+    captured = game.region_token("central_america")
+    assert game.token_owner(captured) == "Blue"
+    assert captured.metadata["armies"] == 1

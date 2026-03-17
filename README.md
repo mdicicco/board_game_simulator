@@ -8,13 +8,14 @@ This repository is structured as a small game-simulation toolkit first and a set
 
 - A `Board` abstraction with a central play surface and named buffer zones around it
 - Grid primitives for square, triangle, and hex layouts
+- A `MapSurface` primitive for irregular polygon-based strategy maps with named regions and an optional PNG overlay
 - Reusable `GamePiece` objects with coordinates, colors, overlays, snapping, selection state, and drag support
 - Card and deck abstractions for simple card games
 - Dice and dice-pool primitives
 - Player objects with hand, graveyard, score, and metadata storage
 - A `BaseGame` loop for pygame event handling, updates, and rendering
-- Five complete example games built on those primitives:
-  `Checkers`, `War`, `Othello`, `Hex`, and `Pig`
+- Six complete example games built on those primitives:
+  `Checkers`, `War`, `Othello`, `Hex`, `Pig`, and `World Conquest`
 - Test coverage for the core rule and state logic
 
 ## Example Games
@@ -59,6 +60,14 @@ This repository is structured as a small game-simulation toolkit first and a set
 - Demonstrates dice rolling, score banking, turn transitions, and non-grid UI controls
 - Run with `python3 examples/pig.py` or `pixi run pig`
 
+### World Conquest
+
+<img src="assets/screenshots/world_conquest.png" alt="Screenshot of the world conquest map example" width="720" />
+
+- Uses the new polygon-based `MapSurface` with a downloaded world-map PNG overlay
+- Demonstrates named regions, region centers, adjacency, region ownership, and simple Risk-style reinforce-or-attack turns
+- Run with `python3 examples/world_conquest.py` or `pixi run world`
+
 ## Engine Features
 
 ### Board And Zones
@@ -90,6 +99,22 @@ Current example usage:
 - `Hex` uses the hex grid
 - The triangle grid is implemented in the simulator and ready for additional games
 
+### Map Surfaces
+
+`MapSurface` is the irregular-region counterpart to `Grid`. It supports:
+
+- Arbitrary polygon regions instead of repeated cells
+- Named region keys instead of numeric coordinates
+- Explicit per-region centers for piece placement and snapping
+- Point-to-region hit testing
+- Occupancy queries against placed pieces
+- Optional adjacency metadata for map-based strategy games
+- An optional PNG overlay rendered beneath the region boundaries
+
+Current example usage:
+
+- `World Conquest` uses a downloaded world map overlay and ten named strategic regions
+
 ### Pieces And Visual Composition
 
 `GamePiece` is the basic movable object in the system. A piece has:
@@ -109,6 +134,7 @@ This allows the same piece type to represent:
 - Othello disks
 - Hex stones
 - Pig score tokens
+- World-map army tokens
 - Cards, via the `Card` subclass
 
 ### Cards And Decks
@@ -158,13 +184,14 @@ Examples can override only the interaction and rule logic they need while still 
 
 ## Feature Coverage By Example
 
-| Example | Square Grid | Hex Grid | Dragging | Click Placement | Cards/Decks | Dice | Players | Buffer Zones | Occupancy Queries | Path / Capture Logic |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Checkers | Yes | No | Yes | No | No | No | Yes | Yes | Yes | Captures and promotion |
-| War | No | No | No | Yes | Yes | No | Yes | Yes | No | Battle resolution |
-| Othello | Yes | No | No | Yes | No | No | Yes | Yes | Yes | Flips and pass logic |
-| Hex | No | Yes | No | Yes | No | No | Yes | Yes | Yes | Connected-path win check |
-| Pig | Yes | No | No | Yes | No | Yes | Yes | Yes | No | Score banking and turn busts |
+| Example | Square Grid | Hex Grid | Map Surface | Dragging | Click Placement | Cards/Decks | Dice | Players | Buffer Zones | Occupancy Queries | Path / Capture Logic |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Checkers | Yes | No | No | Yes | No | No | No | Yes | Yes | Yes | Captures and promotion |
+| War | No | No | No | No | Yes | Yes | No | Yes | Yes | No | Battle resolution |
+| Othello | Yes | No | No | No | Yes | No | No | Yes | Yes | Yes | Flips and pass logic |
+| Hex | No | Yes | No | No | Yes | No | No | Yes | Yes | Yes | Connected-path win check |
+| Pig | Yes | No | No | No | Yes | No | Yes | Yes | Yes | No | Score banking and turn busts |
+| World Conquest | No | No | Yes | No | Yes | No | Yes | Yes | Yes | Yes | Adjacency and attack resolution |
 
 ## Repository Layout
 
@@ -197,6 +224,7 @@ pixi run war
 pixi run othello
 pixi run hex
 pixi run pig
+pixi run world
 pixi run test
 ```
 
@@ -218,6 +246,7 @@ python3 examples/war.py
 python3 examples/othello.py
 python3 examples/hex.py
 python3 examples/pig.py
+python3 examples/world_conquest.py
 ```
 
 ## Running Tests
@@ -237,7 +266,7 @@ pixi run test
 The reusable package lives under `src/board_game_simulator`. Import the primitives you need and build your own rules on top of them:
 
 ```python
-from board_game_simulator import Board, Grid, GamePiece, Player, Die, Card, Deck, BaseGame
+from board_game_simulator import Board, Grid, MapSurface, GamePiece, Player, Die, Card, Deck, BaseGame
 ```
 
 Typical composition looks like:
@@ -256,3 +285,4 @@ The examples in `examples/` are intended to be copied from and modified.
 - The screenshots in this README were generated from the actual example games in this repository using `scripts/capture_screenshots.py`
 - The project currently targets Python `>=3.9`
 - The triangle grid exists in the engine but does not yet have a dedicated example game
+- The world map overlay used by `World Conquest` lives in `assets/maps/` with source attribution beside it

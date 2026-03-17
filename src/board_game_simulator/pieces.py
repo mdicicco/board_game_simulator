@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Hashable
 
 from .colors import BLACK, Color, GOLD, WHITE
 from .compat import require_pygame
@@ -26,7 +27,7 @@ class GamePiece:
     visible: bool = True
     snap_to_grid: bool = True
     overlays: list[PieceOverlay] = field(default_factory=list)
-    grid_position: tuple[int, int] | None = None
+    grid_position: Hashable | None = None
     zone: str | None = None
     metadata: dict[str, object] = field(default_factory=dict)
     selected: bool = False
@@ -52,7 +53,7 @@ class GamePiece:
     def place_on_grid(
         self,
         grid,
-        coordinate: tuple[int, int],
+        coordinate: Hashable,
         snap_to_cell: bool | None = None,
     ) -> None:
         if not grid.contains_coordinate(coordinate):

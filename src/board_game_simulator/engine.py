@@ -12,7 +12,7 @@ class BaseGame:
         self.selected_piece = None
         self.dragged_piece = None
         self._drag_origin: tuple[float, float] | None = None
-        self._drag_grid_origin: tuple[int, int] | None = None
+        self._drag_grid_origin = None
         self._drag_offset = (0.0, 0.0)
 
     def handle_event(self, event) -> None:
@@ -68,7 +68,7 @@ class BaseGame:
         piece,
         point: tuple[float, float],
         origin: tuple[float, float] | None,
-        origin_grid: tuple[int, int] | None,
+        origin_grid,
     ) -> bool:
         grid = self.board.get_grid_at_point(point)
         if grid is None:

@@ -20,6 +20,7 @@ from examples.hex import HexGame
 from examples.othello import OthelloGame
 from examples.pig import PigGame
 from examples.war import WarGame
+from examples.world_conquest import WorldConquestGame
 
 
 OUTPUT_DIR = ROOT / "assets" / "screenshots"
@@ -73,6 +74,13 @@ def prepare_pig() -> PigGame:
     return game
 
 
+def prepare_world_conquest() -> WorldConquestGame:
+    game = WorldConquestGame(seed=5)
+    game.select_region("north_america")
+    game.status_message = "Blue has North America selected and can reinforce or attack Central America."
+    return game
+
+
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     pygame.init()
@@ -84,6 +92,7 @@ def main() -> None:
         "othello": prepare_othello(),
         "hex": prepare_hex(),
         "pig": prepare_pig(),
+        "world_conquest": prepare_world_conquest(),
     }
     for name, game in prepared_games.items():
         save_game(name, game)

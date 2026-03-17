@@ -70,6 +70,9 @@ class Board:
     def add_grid(self, grid) -> None:
         self.grids.append(grid)
 
+    def add_surface(self, surface) -> None:
+        self.add_grid(surface)
+
     def add_piece(self, piece) -> None:
         if piece not in self.pieces:
             self.pieces.append(piece)
@@ -86,6 +89,9 @@ class Board:
             if grid.cell_at_point(point) is not None:
                 return grid
         return None
+
+    def get_surface_at_point(self, point: tuple[float, float]):
+        return self.get_grid_at_point(point)
 
     def get_piece_at_point(self, point: tuple[float, float]):
         for piece in reversed(self.pieces):

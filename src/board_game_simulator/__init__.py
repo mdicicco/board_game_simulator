@@ -4,6 +4,7 @@ from .colors import BLACK, BLUE, CREAM, FOREST, GOLD, GRAY, GREEN, LIGHT_GRAY, N
 from .dice import DicePool, Die
 from .engine import BaseGame
 from .grid import Grid, GridCell
+from .map_surface import MapRegion, MapSurface
 from .pieces import GamePiece, PieceOverlay
 from .players import Player
 
@@ -27,6 +28,8 @@ __all__ = [
     "Grid",
     "GridCell",
     "LIGHT_GRAY",
+    "MapRegion",
+    "MapSurface",
     "NAVY",
     "PieceOverlay",
     "Player",
