@@ -11,6 +11,7 @@ This repository is structured as a small game-simulation toolkit first and a set
 - A `MapSurface` primitive for irregular polygon-based strategy maps with named regions and an optional PNG overlay
 - Reusable `GamePiece` objects with coordinates, colors, overlays, snapping, selection state, and drag support
 - Card and deck abstractions for simple card games
+- Location-card abstractions for associating cards with board squares, hexes, or named map regions
 - Dice and dice-pool primitives
 - Player objects with hand, graveyard, score, and metadata storage
 - A `BaseGame` loop for pygame event handling, updates, and rendering
@@ -146,6 +147,17 @@ The card system includes:
 - A helper for creating a standard 52-card deck
 
 This is exercised heavily in `War` and is intended to be reused for additional card games.
+
+### Location Cards
+
+The location-card layer supports Pandemic-style mechanics where cards correspond to board locations:
+
+- `BoardLocation` stores a generic board coordinate plus a human-readable label
+- `LocationCard` is a card that carries a `BoardLocation`
+- `create_surface_location_deck(...)` builds a location deck directly from a `Grid` or `MapSurface`
+- `LocationDeckIndex` lets a game match a drawn card back to a board coordinate or region quickly
+
+This allows multiple decks to refer to the same underlying board spaces without hard-coding separate lookup tables.
 
 ### Dice
 

@@ -1,6 +1,19 @@
 from __future__ import annotations
 
-from board_game_simulator import Deck, Die, GamePiece, Grid, MapRegion, MapSurface, Player
+from board_game_simulator import (
+    BoardLocation,
+    Deck,
+    Die,
+    GamePiece,
+    Grid,
+    LocationCard,
+    LocationDeckIndex,
+    MapRegion,
+    MapSurface,
+    Player,
+    create_location_deck,
+    create_surface_location_deck,
+)
 from board_game_simulator.cards import Card
 from examples.checkers import CheckersGame
 from examples.hex import HexGame
@@ -68,6 +81,56 @@ def test_deck_draw_and_player_recycle() -> None:
     player.recycle_graveyard_to_hand()
     assert len(player.hand) == 4
     assert len(player.graveyard) == 0
+
+
+def test_location_card_matches_square_grid_coordinate() -> None:
+    location = BoardLocation(coordinate=(2, 3), label="Delta Hub", surface_name="board")
+    card = LocationCard.from_location(location, face_up=True)
+    assert card.matches_location((2, 3), surface_name="board")
+    assert not card.matches_location((2, 2), surface_name="board")
+
+
+def test_surface_location_deck_supports_map_regions() -> None:
+    surface = MapSurface(
+        regions=[
+            MapRegion(
+                key="alpha",
+                name="Alpha",
+                polygon=((0, 0), (60, 0), (60, 50), (0, 50)),
+                center=(30, 25),
+            ),
+            MapRegion(
+                key="beta",
+                name="Beta",
+                polygon=((60, 0), (120, 0), (120, 50), (60, 50)),
+                center=(90, 25),
+            ),
+        ],
+        origin=(0, 0),
+        size=(120, 50),
+        source_size=(120, 50),
+    )
+    deck = create_surface_location_deck(surface, surface_name="world", label="Infection")
+    index = LocationDeckIndex.from_deck(deck)
+    card = index.card_for_location("beta", surface_name="world")
+    assert card is not None
+    assert card.location is not None
+    assert card.location.label == "Beta"
+
+
+def test_create_location_deck_preserves_drawn_card_location() -> None:
+    deck = create_location_deck(
+        [
+            BoardLocation(coordinate="atlanta", label="Atlanta", surface_name="cities"),
+            BoardLocation(coordinate="chicago", label="Chicago", surface_name="cities"),
+        ],
+        label="Player Cities",
+    )
+    drawn = deck.draw(1)[0]
+    assert isinstance(drawn, LocationCard)
+    assert drawn.location is not None
+    assert drawn.location.coordinate in {"atlanta", "chicago"}
+    assert drawn.matches_location(drawn.location.coordinate, surface_name="cities")
 
 
 def test_checkers_initial_setup_and_legal_move_generation() -> None:
