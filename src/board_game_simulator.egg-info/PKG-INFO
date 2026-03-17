@@ -1,0 +1,40 @@
+Metadata-Version: 2.4
+Name: board-game-simulator
+Version: 0.1.0
+Summary: Reusable pygame primitives for board and card game simulations.
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: pygame<3,>=2.5
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"
+
+# Board Game Simulator
+
+This project provides a small set of reusable Python primitives for building 2D board and card games with `pygame`.
+
+Core features:
+
+- boards with a centered play surface and configurable buffer zones
+- square, triangle, and hex grids with coordinate lookups and snapping
+- draggable game pieces with overlays and color primitives
+- dice, cards, decks, and player abstractions
+- example implementations of checkers and the two-player card game war
+
+## Install
+
+```bash
+python3 -m pip install -e .[dev]
+```
+
+## Run Examples
+
+```bash
+python3 examples/checkers.py
+python3 examples/war.py
+```
+
+## Test
+
+```bash
+python3 -m pytest
+```

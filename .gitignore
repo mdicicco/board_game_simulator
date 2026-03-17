@@ -1,0 +1,11 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# test caches
+.pytest_cache/

@@ -1,0 +1,4 @@
+pygame<3,>=2.5
+
+[dev]
+pytest<9,>=8
